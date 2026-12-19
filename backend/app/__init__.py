@@ -1,0 +1,2 @@
+"""CampusVenue backend application package."""
+

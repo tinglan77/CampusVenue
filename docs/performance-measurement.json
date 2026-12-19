@@ -1,0 +1,31 @@
+{
+  "environment": {
+    "client_platform": "Windows-11-10.0.26300-SP0",
+    "client_python": "3.12.2",
+    "cpu_logical_count": 20,
+    "database": "MySQL 8.0 test database",
+    "base_url": "http://127.0.0.1:8001"
+  },
+  "test_dataset": {
+    "open_venues": 3,
+    "planned_reservations": 6,
+    "cancelled_after_measurement": 6
+  },
+  "server_resources": {
+    "cpu_time_seconds": 9.516,
+    "working_set_mb": 92.82,
+    "working_set_before_mb": 82.02
+  },
+  "results": {
+    "health": {"requests": 30, "concurrency": 10, "errors": 0, "throughput_rps": 105.38, "average_ms": 82.33, "p50_ms": 82.43, "p95_ms": 120.22, "p99_ms": 124.77},
+    "login": {"requests": 8, "concurrency": 2, "errors": 0, "throughput_rps": 4.45, "average_ms": 448.67, "p50_ms": 456.62, "p95_ms": 467.79, "p99_ms": 469.58},
+    "venue_list": {"requests": 40, "concurrency": 10, "errors": 0, "throughput_rps": 43.48, "average_ms": 217.62, "p50_ms": 212.4, "p95_ms": 302.23, "p99_ms": 315.75},
+    "venue_detail": {"requests": 40, "concurrency": 10, "errors": 0, "throughput_rps": 47.77, "average_ms": 197.58, "p50_ms": 204.62, "p95_ms": 265.48, "p99_ms": 274.46},
+    "availability": {"requests": 30, "concurrency": 10, "errors": 0, "throughput_rps": 51.99, "average_ms": 173.26, "p50_ms": 181.99, "p95_ms": 257.26, "p99_ms": 266.89},
+    "my_reservations": {"requests": 30, "concurrency": 10, "errors": 0, "throughput_rps": 56.61, "average_ms": 164.57, "p50_ms": 161.7, "p95_ms": 247.66, "p99_ms": 250.11},
+    "admin_reservations": {"requests": 30, "concurrency": 10, "errors": 0, "throughput_rps": 51.61, "average_ms": 176.28, "p50_ms": 183.74, "p95_ms": 267.44, "p99_ms": 286.73},
+    "statistics": {"requests": 30, "concurrency": 10, "errors": 0, "throughput_rps": 50.88, "average_ms": 180.63, "p50_ms": 181.65, "p95_ms": 260.75, "p99_ms": 267.75},
+    "reservation_create_unique_slots": {"requests": 6, "concurrency": 6, "errors": 0, "throughput_rps": 20.94, "average_ms": 229.15, "p50_ms": 229.66, "p95_ms": 278.48, "p99_ms": 280.1}
+  }
+}
+

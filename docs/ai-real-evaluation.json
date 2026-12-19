@@ -1,0 +1,36 @@
+{
+  "evaluated_at": "2026-12-20T01:04:37+08:00",
+  "model": "deepseek-v4.1-flash",
+  "provider_type": "OpenAI-compatible Chat Completions",
+  "api_host": "zhenze-huhehaote.cmecloud.cn",
+  "ai_mock_mode": false,
+  "total_cases": 36,
+  "model_request_errors": 2,
+  "model_request_error_rate": 0.0556,
+  "field_accuracy": {
+    "date": 1.0,
+    "start_time": 0.8571,
+    "end_time": 0.875,
+    "people_count": 0.9231,
+    "category_name": 0.75,
+    "purpose": 1.0,
+    "required_facilities": 0.8889,
+    "duration_minutes": 1.0
+  },
+  "field_assertions": 63,
+  "overall_field_accuracy": 0.9048,
+  "exact_requirement_match_rate": 0.7778,
+  "clarification_accuracy": 0.7778,
+  "average_latency_ms": 3663.9,
+  "p50_latency_ms": 3327.5,
+  "p95_latency_ms": 5574.9,
+  "p99_latency_ms": 6365.7,
+  "real_business_smoke": {
+    "ok": true,
+    "status_after_message": "RECOMMENDATIONS_READY",
+    "reservation_count_after_draft": 0,
+    "confirmed_status": "PENDING",
+    "elapsed_ms": 3616.8
+  }
+}
+
