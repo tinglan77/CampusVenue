@@ -4,12 +4,13 @@ from sqlalchemy import delete, or_, select
 from sqlalchemy.orm import Session
 
 from app.models import Facility, Venue, VenueCategory, VenueFacility, VenueStatus
-from app.models.venue_category import CategoryStatus
-
 DEMO_CATEGORIES = (
-    ("教室", "用于课程、研讨与小型培训的普通教室", 10),
-    ("会议室", "适合会议、答辩和团队讨论的空间", 20),
-    ("体育场地", "面向日常锻炼与体育活动的室内外场地", 30),
+    ("教室", "用于课程、研讨与小型培训的普通教室", 10, "ACTIVE"),
+    ("会议室", "适合会议、答辩和团队讨论的空间", 20, "ACTIVE"),
+    ("体育场地", "面向日常锻炼与体育活动的室内外场地", 30, "ACTIVE"),
+    ("报告厅", "适合讲座、路演和大型校园活动的空间", 40, "ACTIVE"),
+    ("排练室", "用于音乐、舞蹈和社团节目排练", 50, "ACTIVE"),
+    ("临时场地", "用于展示停用状态的演示分类", 90, "DISABLED"),
 )
 
 DEMO_FACILITIES = (
@@ -19,6 +20,12 @@ DEMO_FACILITIES = (
     ("网络", "提供校园网络接入"),
     ("音响", "用于语音扩声与活动播放"),
     ("篮球架", "篮球场地配套设备"),
+    ("麦克风", "用于主持、讲座和舞台扩声"),
+    ("舞台灯光", "用于报告厅和演出舞台照明"),
+    ("饮水机", "提供冷热水与直饮水"),
+    ("无障碍通道", "方便轮椅和行动不便人员通行"),
+    ("可移动桌椅", "可按活动需求灵活调整座位布局"),
+    ("钢琴", "用于合唱与节目排练"),
 )
 
 DEMO_VENUES = (
@@ -52,6 +59,105 @@ DEMO_VENUES = (
         "close_time": time(22, 0),
         "facilities": ("篮球架", "音响"),
     },
+    {
+        "name": "演示：博学楼多媒体教室",
+        "category": "教室",
+        "location": "博学楼三层 301",
+        "capacity": 90,
+        "description": "面向大班课程、公开课与学术社团活动的多媒体教室。",
+        "open_time": time(8, 0),
+        "close_time": time(22, 0),
+        "status": "OPEN",
+        "facilities": ("投影仪", "白板", "空调", "网络", "音响", "麦克风"),
+    },
+    {
+        "name": "演示：图书馆小组研讨室",
+        "category": "会议室",
+        "location": "图书馆四层 402",
+        "capacity": 12,
+        "description": "适合小组讨论、课程项目和论文答辩预演的安静空间。",
+        "open_time": time(8, 30),
+        "close_time": time(21, 30),
+        "status": "OPEN",
+        "facilities": ("投影仪", "白板", "空调", "网络", "可移动桌椅"),
+    },
+    {
+        "name": "演示：西区羽毛球馆",
+        "category": "体育场地",
+        "location": "西区综合体育馆一层",
+        "capacity": 24,
+        "description": "拥有四片标准羽毛球场地，可用于课程、训练和社团活动。",
+        "open_time": time(7, 0),
+        "close_time": time(22, 0),
+        "status": "OPEN",
+        "facilities": ("空调", "网络", "饮水机", "无障碍通道"),
+    },
+    {
+        "name": "演示：大学生活动中心报告厅",
+        "category": "报告厅",
+        "location": "大学生活动中心二层",
+        "capacity": 200,
+        "description": "适合专题讲座、文艺汇演、答辩和大型学生活动。",
+        "open_time": time(8, 0),
+        "close_time": time(22, 0),
+        "status": "OPEN",
+        "facilities": ("投影仪", "音响", "麦克风", "舞台灯光", "空调", "网络", "无障碍通道"),
+    },
+    {
+        "name": "演示：东操场草坪",
+        "category": "体育场地",
+        "location": "东操场中央草坪",
+        "capacity": 500,
+        "description": "用于大型户外活动、运动会和校园文化节的开放草坪。",
+        "open_time": time(6, 0),
+        "close_time": time(22, 0),
+        "status": "OPEN",
+        "facilities": ("音响", "麦克风", "舞台灯光", "饮水机"),
+    },
+    {
+        "name": "演示：科创路演厅",
+        "category": "报告厅",
+        "location": "创新创业中心一层",
+        "capacity": 120,
+        "description": "配备路演屏幕和扩声系统，适合项目展示与创新竞赛。",
+        "open_time": time(8, 0),
+        "close_time": time(22, 0),
+        "status": "OPEN",
+        "facilities": ("投影仪", "白板", "音响", "麦克风", "网络", "可移动桌椅"),
+    },
+    {
+        "name": "演示：艺术楼合唱排练室",
+        "category": "排练室",
+        "location": "艺术楼二层 208",
+        "capacity": 50,
+        "description": "面向合唱团和音乐社日常排练的专业空间。",
+        "open_time": time(8, 0),
+        "close_time": time(21, 30),
+        "status": "OPEN",
+        "facilities": ("钢琴", "音响", "空调", "饮水机", "可移动桌椅"),
+    },
+    {
+        "name": "演示：设备检修中的舞蹈房",
+        "category": "排练室",
+        "location": "艺术楼三层 306",
+        "capacity": 30,
+        "description": "当前正在检修灯光设备，用于展示维护状态。",
+        "open_time": time(8, 0),
+        "close_time": time(21, 0),
+        "status": "MAINTENANCE",
+        "facilities": ("音响", "空调", "舞台灯光"),
+    },
+    {
+        "name": "演示：临时旧活动室",
+        "category": "临时场地",
+        "location": "综合楼地下一层",
+        "capacity": 20,
+        "description": "用于展示停用场地和历史分类的管理效果。",
+        "open_time": time(8, 0),
+        "close_time": time(20, 0),
+        "status": "DISABLED",
+        "facilities": ("饮水机",),
+    },
 )
 
 
@@ -73,10 +179,10 @@ def initialize_demo_data(session: Session) -> dict[str, int]:
             {
                 "description": description,
                 "sort_order": sort_order,
-                "status": CategoryStatus.ACTIVE.value,
+                "status": status,
             },
         )
-        for name, description, sort_order in DEMO_CATEGORIES
+        for name, description, sort_order, status in DEMO_CATEGORIES
     }
     facilities = {
         name: _get_or_create_named(
@@ -104,7 +210,7 @@ def initialize_demo_data(session: Session) -> dict[str, int]:
                 location=definition["location"],
                 capacity=definition["capacity"],
                 description=definition["description"],
-                status=VenueStatus.OPEN.value,
+                status=definition.get("status", VenueStatus.OPEN.value),
                 open_time=definition["open_time"],
                 close_time=definition["close_time"],
             )

@@ -14,7 +14,17 @@ docker compose run --rm migrate sh -c "python scripts/init_admin.py && python sc
 
 真实模型演示可设置有效 Key、`AI_MOCK_MODE=false`；应提前测试网络与费用额度。若模型失败，立即切换普通预约或 Mock，避免现场等待。
 
-准备一个普通演示用户：页面注册，或设置 `DEMO_USER_PASSWORD` 后执行 `scripts/init_demo_reservations.py init`（该脚本会创建 demo 用户和预约）。
+准备完整演示数据：设置 `DEMO_USER_PASSWORD` 后执行 `scripts/init_demo_showcase.py init`。该脚本会创建不同状态的场地、普通/停用用户、五类预约状态、历史趋势、评价、三种状态公告和演示助手历史，便于连续展示所有功能。
+
+Docker 中可执行：
+
+```bash
+read -r -s -p "请输入演示用户密码（至少 8 位）: " DEMO_USER_PASSWORD
+printf '\n'
+docker compose exec -e DEMO_USER_PASSWORD backend \
+  python scripts/init_demo_showcase.py init
+unset DEMO_USER_PASSWORD
+```
 
 ## 建议 8～12 分钟流程
 
@@ -33,7 +43,7 @@ docker compose run --rm migrate sh -c "python scripts/init_admin.py && python sc
 13. **完成与评价**：已结束预约在管理审核页显示“完成”；完成后用户提交五星评价。
 14. **匿名展示**：其他账号查看场地评价，只显示“校园用户”。
 15. **冲突说明**：若时间允许，展示普通表单预约冲突或已知 E2E 结果。
-16. **安全与测试**：展示 147/13/12 测试结果、真实 MySQL 并发、Docker healthy 和安全检查。
+16. **安全与测试**：展示 148/13/12 测试结果、真实 MySQL 并发、Docker healthy 和安全检查。
 
 ## 演示话术要点
 

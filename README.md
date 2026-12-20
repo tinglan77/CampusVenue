@@ -16,7 +16,7 @@
 
 最终实测状态：
 
-- 后端：147 passed。
+- 后端：148 passed。
 - 前端：13 passed；入口 JS 约 281 kB、CSS 约 52 kB。
 - Playwright：12 passed。
 - Docker Compose：MySQL、migrate、backend、Nginx frontend 实际构建运行。
@@ -297,26 +297,36 @@ ACCESS_TOKEN_EXPIRE_MINUTES=60
 
 模型配置、对话持久化、需求 Schema、真实检索、草稿确认、评测与降级见 [AI 智能预约助手](docs/ai-assistant.md)。
 
-## 场地演示数据
+## 完整演示数据
 
-数据库执行 `alembic upgrade head` 后，可在 `backend` 目录初始化演示数据：
+数据库执行 `alembic upgrade head` 并创建至少一个有效管理员后，可一次初始化覆盖全部页面的演示数据：
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\init_demo_data.py init
+$env:DEMO_USER_PASSWORD = Read-Host "请输入演示用户密码（至少 8 位）"
+.\.venv\Scripts\python.exe scripts\init_demo_showcase.py init
+Remove-Item Env:DEMO_USER_PASSWORD
 ```
 
-重复执行不会新增重复场地或关联。清理演示场地及未被其他场地引用的演示字典：
+完整演示数据包含 6 个分类、12 项设施、12 个不同状态的场地、4 个可登录普通用户和 1 个停用账号、覆盖 PENDING/APPROVED/REJECTED/CANCELLED/COMPLETED 的 40 余条预约、不同评分评价、发布/草稿/归档公告，以及普通用户的历史 AI 助手对话。统计趋势覆盖最近 6 个月。重复执行不会重复插入记录。
+
+可登录演示账号为 `demo_resident`、`demo_student`、`demo_teacher`、`demo_club`，密码是本次设置的 `DEMO_USER_PASSWORD`；`demo_disabled` 用于展示停用账号。管理员仍由 `scripts/init_admin.py` 单独创建。
+
+清理完整演示数据：
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\init_demo_data.py cleanup
+.\.venv\Scripts\python.exe scripts\init_demo_showcase.py cleanup
 ```
 
-预约演示数据使用单独的 `DEMO_USER_PASSWORD` 环境变量：
+仅需要资源字典时可继续分别使用 `scripts/init_demo_data.py` 和 `scripts/init_demo_reservations.py`；完整验收和答辩演示推荐使用 `scripts/init_demo_showcase.py`。
 
-```powershell
-$env:DEMO_USER_PASSWORD = "你自己设置的演示密码"
-.\.venv\Scripts\python.exe scripts\init_demo_reservations.py init
-.\.venv\Scripts\python.exe scripts\init_demo_reservations.py cleanup
+Docker 中执行：
+
+```bash
+read -r -s -p "请输入演示用户密码（至少 8 位）: " DEMO_USER_PASSWORD
+printf '\n'
+docker compose exec -e DEMO_USER_PASSWORD backend \
+  python scripts/init_demo_showcase.py init
+unset DEMO_USER_PASSWORD
 ```
 
 ## 维护与后续可选优化

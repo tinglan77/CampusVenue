@@ -74,7 +74,7 @@
 
 可直接引用 [testing-report.md](testing-report.md)：
 
-- 后端 147 passed。
+- 后端 148 passed。
 - 前端 13 passed。
 - Playwright 12 passed。
 - 并发：同场地预约 `[201,409]`、并发审核 `[200,409]`、完成/取消一个成功。

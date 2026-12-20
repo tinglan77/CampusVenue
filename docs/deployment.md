@@ -63,6 +63,24 @@ docker compose run --rm migrate sh -c "python scripts/init_admin.py && python sc
 
 前提：根 `.env` 已设置 `INITIAL_ADMIN_USERNAME/INITIAL_ADMIN_PASSWORD`。初始化后删除初始密码配置并重启受影响服务。
 
+初始化覆盖所有页面的完整演示数据：
+
+```bash
+read -r -s -p "请输入演示用户密码（至少 8 位）: " DEMO_USER_PASSWORD
+printf '\n'
+docker compose exec -e DEMO_USER_PASSWORD backend \
+  python scripts/init_demo_showcase.py init
+unset DEMO_USER_PASSWORD
+```
+
+脚本要求数据库中已有有效管理员。它会幂等创建资源、活动/停用演示用户、五类状态的预约、近 6 个月统计、评价、三种状态公告和演示助手历史。可登录普通账号为 `demo_resident`、`demo_student`、`demo_teacher`、`demo_club`，密码为命令中输入的 `DEMO_USER_PASSWORD`。
+
+清理完整演示数据使用：
+
+```bash
+docker compose exec backend python scripts/init_demo_showcase.py cleanup
+```
+
 日常命令：
 
 ```bash

@@ -10,7 +10,7 @@ from app.core.tokens import create_access_token
 from app.db.session import engine, get_db
 from app.main import app
 from app.models import Facility, Role, User, Venue, VenueCategory, VenueFacility
-from app.services.demo_data_service import initialize_demo_data
+from app.services.demo_data_service import DEMO_VENUES, initialize_demo_data
 
 pytestmark = pytest.mark.mysql
 
@@ -503,7 +503,7 @@ def test_demo_data_initialization_is_idempotent(
     first = initialize_demo_data(db_session)
     second = initialize_demo_data(db_session)
 
-    assert first["venues_created"] == 3
+    assert first["venues_created"] == len(DEMO_VENUES)
     assert first["links_created"] > 0
     assert second["venues_created"] == 0
     assert second["links_created"] == 0
